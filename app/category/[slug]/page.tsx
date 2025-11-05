@@ -11,13 +11,14 @@ import { format } from "date-fns"
 import { tr } from "date-fns/locale"
 import Image from "next/image"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
+import * as React from 'react'
 
 interface PageProps {
   params: { slug: string }
 }
 
-export default function CategoryDetailPage({ params }: PageProps) {
-  const { slug } = params
+export default function CategoryDetailPage({ params }: any) {
+  const { slug }: any = React.use(params)
   const category = decodeURIComponent(slug) as ExpenseCategory
   const { expenses, deleteExpense } = useExpenses()
 
