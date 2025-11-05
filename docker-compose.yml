@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  cetinharcamalar:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cetinharcamalar-app
+    ports:
+      - "5575:3000"
+    environment:
+      - NODE_ENV=production
+      # Backend API URL (ileride Java backend eklendiğinde kullanılacak)
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+    restart: unless-stopped
+    networks:
+      - cetinharcamalar-network
+
+networks:
+  cetinharcamalar-network:
+    driver: bridge
